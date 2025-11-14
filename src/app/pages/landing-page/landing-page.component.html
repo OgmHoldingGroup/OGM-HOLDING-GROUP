@@ -1,0 +1,168 @@
+<div class="app-container" dir="rtl">
+  <!-- Navigation -->
+  <nav class="navbar" [class.scrolled]="scrolled">
+    <div class="nav-content">
+      <div class="nav-wrapper">
+        <!-- Logo -->
+        <div class="logo-section">
+          <div class="logo-triangles">
+            <img src="imgs/logo/logo.png" alt="OGM Logo" />
+          </div>
+          <!-- <div class="logo-text">
+            <div class="logo-main">OGM</div>
+            <div class="logo-sub">HOLDING GROUP</div>
+          </div> -->
+        </div>
+
+        <!-- Desktop Menu -->
+        <div class="desktop-menu">
+          <a (click)="scrollToSection('home')" class="nav-link">الرئيسية</a>
+          <a (click)="scrollToSection('services')" class="nav-link">خدماتنا</a>
+          <a (click)="scrollToSection('about')" class="nav-link">من نحن</a>
+          <a (click)="scrollToSection('contact')" class="nav-link-cta"
+            >تواصل معنا</a
+          >
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button class="mobile-menu-btn" (click)="toggleMenu()">
+          <span class="menu-icon" *ngIf="!isMenuOpen">☰</span>
+          <span class="menu-icon" *ngIf="isMenuOpen">✕</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" *ngIf="isMenuOpen">
+      <div class="mobile-menu-content">
+        <a (click)="scrollToSection('home')" class="mobile-link">الرئيسية</a>
+        <a (click)="scrollToSection('services')" class="mobile-link">خدماتنا</a>
+        <a (click)="scrollToSection('about')" class="mobile-link">من نحن</a>
+        <a (click)="scrollToSection('contact')" class="mobile-link-cta"
+          >تواصل معنا</a
+        >
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-section">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1 class="hero-title">OGM Holding Group</h1>
+        <p class="hero-subtitle">
+          نبني المستقبل معاً بحلول مبتكرة واستراتيجيات ناجحة
+        </p>
+        <div class="hero-buttons">
+          <a (click)="scrollToSection('services')" class="btn-primary">
+            اكتشف خدماتنا ◄
+          </a>
+          <a (click)="scrollToSection('contact')" class="btn-secondary">
+            تواصل معنا
+          </a>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card" *ngFor="let stat of stats">
+          <div class="stat-number">{{ stat.number }}</div>
+          <div class="stat-label">{{ stat.label }}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="services-section">
+    <div class="section-content">
+      <div class="section-header">
+        <h2 class="section-title">خدماتنا</h2>
+        <p class="section-subtitle">نقدم مجموعة متكاملة من الخدمات المتميزة</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card" *ngFor="let service of services">
+          <div class="service-icon">{{ service.icon }}</div>
+          <h3 class="service-title">{{ service.title }}</h3>
+          <p class="service-description">{{ service.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section">
+    <div class="section-content">
+      <div class="about-grid">
+        <div class="about-image">
+          <div class="image-placeholder">
+            <div class="placeholder-icon">🏢</div>
+          </div>
+        </div>
+        <div class="about-text">
+          <h2 class="section-title">من نحن</h2>
+          <p class="about-description">
+            مجموعة OGM القابضة هي مجموعة رائدة في مجال الأعمال، نسعى دائماً
+            لتقديم حلول مبتكرة ومتطورة لعملائنا. نؤمن بأهمية الشراكة الحقيقية مع
+            عملائنا لتحقيق النجاح المشترك.
+          </p>
+          <p class="about-description">
+            بفضل خبرتنا الواسعة وفريقنا المحترف، نقدم خدمات متكاملة تلبي
+            احتياجات السوق المتطورة وتساعد شركاءنا على تحقيق أهدافهم
+            الاستراتيجية.
+          </p>
+          <a (click)="scrollToSection('contact')" class="btn-primary"
+            >ابدأ معنا الآن</a
+          >
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <div class="section-content">
+      <div class="section-header">
+        <h2 class="section-title">تواصل معنا</h2>
+        <p class="section-subtitle">نحن هنا للإجابة على استفساراتك</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-icon">📧</div>
+          <h3 class="contact-title">البريد الإلكتروني</h3>
+          <p class="contact-info">infoogmholding.com</p>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">📱</div>
+          <h3 class="contact-title">الهاتف</h3>
+          <p class="contact-info">+20 123 456 7890</p>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">📍</div>
+          <h3 class="contact-title">العنوان</h3>
+          <p class="contact-info">القاهرة، مصر</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <div class="logo-triangles-small">
+          <img src="imgs/logo/logo.png" alt="OGM Logo" />
+        </div>
+        <div class="footer-text">
+          <div class="footer-main">OGM HOLDING GROUP</div>
+        </div>
+      </div>
+      <p class="footer-copyright">
+        © 2024 OGM Holding Group. جميع الحقوق محفوظة.
+      </p>
+    </div>
+  </footer>
+</div>
